@@ -1,0 +1,175 @@
+using System;
+using System.IO;
+using System.Windows.Forms;
+
+namespace LibraryManagement
+{
+    public partial class MainForm : Form
+    {
+        private string password = "admin123"; // پسورد ساده برای لاگین
+        private string membersFile = "members.txt";
+        private string booksFile = "books.txt";
+        private string loanFile = "loans.txt";
+
+        public MainForm()
+        {
+            InitializeComponent();
+        }
+
+        // تابع برای لاگین
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            string enteredPassword = txtPassword.Text;
+            if (enteredPassword == password)
+            {
+                MessageBox.Show("Login Successful");
+                tabControl1.SelectedTab = tabMember; // تغییر به تب عضویت
+            }
+            else
+            {
+                MessageBox.Show("Invalid Password");
+            }
+        }
+
+        // تابع برای ثبت عضو جدید
+        private void btnAddMember_Click(object sender, EventArgs e)
+        {
+            string name = txtMemberName.Text;
+            string memberId = txtMemberId.Text;
+
+            if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(memberId))
+            {
+                File.AppendAllText(membersFile, $"{memberId},{name}\n");
+                MessageBox.Show("Member Added Successfully");
+            }
+            else
+            {
+                MessageBox.Show("Please enter valid member details");
+            }
+        }
+
+        // تابع برای ثبت کتاب جدید
+        private void btnAddBook_Click(object sender, EventArgs e)
+        {
+            string bookTitle = txtBookTitle.Text;
+            string bookId = txtBookId.Text;
+
+            if (!string.IsNullOrEmpty(bookTitle) && !string.IsNullOrEmpty(bookId))
+            {
+                File.AppendAllText(booksFile, $"{bookId},{bookTitle}\n");
+                MessageBox.Show("Book Added Successfully");
+            }
+            else
+            {
+                MessageBox.Show("Please enter valid book details");
+            }
+        }
+
+        // تابع برای جستجوی کتاب
+        private void btnSearchBook_Click(object sender, EventArgs e)
+        {
+            string bookId = txtSearchBookId.Text;
+            string[] books = File.ReadAllLines(booksFile);
+
+            foreach (var book in books)
+            {
+                var bookDetails = book.Split(',');
+                if (bookDetails[0] == bookId)
+                {
+                    MessageBox.Show($"Book Found: {bookDetails[1]}");
+                    return;
+                }
+            }
+
+            MessageBox.Show("Book Not Found");
+        }
+
+        // تابع برای امانت کتاب
+        private void btnLoanBook_Click(object sender, EventArgs e)
+        {
+            string bookId = txtLoanBookId.Text;
+            string memberId = txtLoanMemberId.Text;
+            string loanDate = dtpLoanDate.Value.ToString("yyyy-MM-dd");
+            string returnDate = dtpReturnDate.Value.ToString("yyyy-MM-dd");
+
+            string loanRecord = $"{bookId},{memberId},{loanDate},{returnDate}\n";
+            File.AppendAllText(loanFile, loanRecord);
+            MessageBox.Show("Book Loaned Successfully");
+        }
+    }
+}namespace LibraryManagement
+{
+    partial class MainForm
+    {
+        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabPage tabLogin;
+        private System.Windows.Forms.TabPage tabMember;
+        private System.Windows.Forms.TabPage tabBook;
+        private System.Windows.Forms.TabPage tabSearch;
+        private System.Windows.Forms.TabPage tabLoan;
+        private System.Windows.Forms.Button btnLogin;
+        private System.Windows.Forms.TextBox txtPassword;
+        private System.Windows.Forms.Button btnAddMember;
+        private System.Windows.Forms.TextBox txtMemberName;
+        private System.Windows.Forms.TextBox txtMemberId;
+        private System.Windows.Forms.Button btnAddBook;
+        private System.Windows.Forms.TextBox txtBookTitle;
+        private System.Windows.Forms.TextBox txtBookId;
+        private System.Windows.Forms.Button btnSearchBook;
+        private System.Windows.Forms.TextBox txtSearchBookId;
+        private System.Windows.Forms.Button btnLoanBook;
+        private System.Windows.Forms.TextBox txtLoanBookId;
+        private System.Windows.Forms.TextBox txtLoanMemberId;
+        private System.Windows.Forms.DateTimePicker dtpLoanDate;
+        private System.Windows.Forms.DateTimePicker dtpReturnDate;
+
+        private void InitializeComponent()
+        {
+            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabLogin = new System.Windows.Forms.TabPage();
+            this.tabMember = new System.Windows.Forms.TabPage();
+            this.tabBook = new System.Windows.Forms.TabPage();
+            this.tabSearch = new System.Windows.Forms.TabPage();
+            this.tabLoan = new System.Windows.Forms.TabPage();
+            this.btnLogin = new System.Windows.Forms.Button();
+            this.txtPassword = new System.Windows.Forms.TextBox();
+            this.btnAddMember = new System.Windows.Forms.Button();
+            this.txtMemberName = new System.Windows.Forms.TextBox();
+            this.txtMemberId = new System.Windows.Forms.TextBox();
+            this.btnAddBook = new System.Windows.Forms.Button();
+            this.txtBookTitle = new System.Windows.Forms.TextBox();
+            this.txtBookId = new System.Windows.Forms.TextBox();
+            this.btnSearchBook = new System.Windows.Forms.Button();
+            this.txtSearchBookId = new System.Windows.Forms.TextBox();
+            this.btnLoanBook = new System.Windows.Forms.Button();
+            this.txtLoanBookId = new System.Windows.Forms.TextBox();
+            this.txtLoanMemberId = new System.Windows.Forms.TextBox();
+            this.dtpLoanDate = new System.Windows.Forms.DateTimePicker();
+            this.dtpReturnDate = new System.Windows.Forms.DateTimePicker();
+
+            this.tabControl1.Controls.Add(this.tabLogin);
+            this.tabControl1.Controls.Add(this.tabMember);
+            this.tabControl1.Controls.Add(this.tabBook);
+            this.tabControl1.Controls.Add(this.tabSearch);
+            this.tabControl1.Controls.Add(this.tabLoan);
+            this.tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Controls.Add(this.tabControl1);
+
+            this.tabLogin.Controls.Add(this.txtPassword);
+            this.tabLogin.Controls.Add(this.btnLogin);
+            this.tabMember.Controls.Add(this.txtMemberName);
+            this.tabMember.Controls.Add(this.txtMemberId);
+            this.tabMember.Controls.Add(this.btnAddMember);
+            this.tabBook.Controls.Add(this.txtBookTitle);
+            this.tabBook.Controls.Add(this.txtBookId);
+            this.tabBook.Controls.Add(this.btnAddBook);
+            this.tabSearch.Controls.Add(this.txtSearchBookId);
+            this.tabSearch.Controls.Add(this.btnSearchBook);
+            this.tabLoan.Controls.Add(this.txtLoanBookId);
+            this.tabLoan.Controls.Add(this.txtLoanMemberId);
+            this.tabLoan.Controls.Add(this.dtpLoanDate);
+            this.tabLoan.Controls.Add(this.dtpReturnDate);
+            this.tabLoan.Controls.Add(this.btnLoanBook);
+        }
+    }
+}
